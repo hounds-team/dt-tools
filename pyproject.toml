@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dt-tools"
+version = "0.1.0"
+description = "Парсер выгрузок информационных баз 1С:Предприятие (.dt, 1CIBDmpF3) без платформы 1С"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "HOUNDS" },
+]
+keywords = ["1c", "1c-enterprise", "dt", "parser", "database", "hounds"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://hounds.pro"
+Repository = "https://github.com/hounds-team/dt-tools"
+Issues = "https://github.com/hounds-team/dt-tools/issues"
+
+[project.scripts]
+dt-scout = "dt_tools.reader:main"
+dt-db = "dt_tools.db:main"
+dt-metadata = "dt_tools.metadata:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dt_tools = ["locales/*.json"]
